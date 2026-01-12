@@ -1,0 +1,74 @@
+<mvc:View 
+        xmlns:mvc="sap.ui.core.mvc" 
+        xmlns="sap.m" 
+        xmlns:layout="sap.ui.layout"
+        displayBlock="true" 
+        controllerName="student.data.controller.App">
+
+    <App id="app">
+        <pages>
+            <Page id="dashboardPage" title="COLLEGE MANAGEMENT APP" class="dashboardPage">
+                <headerContent>
+                    <Bar>
+                        <contentMiddle>
+                            <HBox class="sapUiSmallMargin" alignItems="Center">
+                               
+                                <Input id="collegeIdInput" placeholder="Enter College ID" width="200px" liveChange="onCollegeIdChange"/>
+                                <Button id="fetchButton" text="Get Student Count" type="Emphasized" press="onFetchStudentCount" class="sapUiSmallMarginBegin" enabled="false"/>
+                            </HBox>
+                        </contentMiddle>
+                    </Bar>
+                </headerContent>
+                <content>
+                    <layout:Grid class="dashboardGrid" defaultSpan="L4 M6 S12">
+                        <Panel headerText="Principal Data" class="sapUiSmallMargin panelCard principalPanel">
+                            <layoutData>
+                                <layout:GridData span="L4 M6 S12"/>
+                            </layoutData>
+                            <content>
+                                <VBox class="sapUiSmallMargin">
+                                    <Text wrapping="true" text="View principals (OData)."/>
+                                    <Button class="dashboardButton" type="Emphasized" icon="sap-icon://manager" width="100%" text="Open Principals" press="onNavToPrincipals"/>
+                                </VBox>
+                            </content>
+                        </Panel>
+                        <Panel headerText="Student Data" class="sapUiSmallMargin panelCard studentPanel">
+                            <layoutData>
+                                <layout:GridData span="L4 M6 S12"/>
+                            </layoutData>
+                            <content>
+                                <VBox class="sapUiSmallMargin">
+                                    <Text wrapping="true" text="View students (OData)."/>
+                                    <Button class="dashboardButton" type="Emphasized" icon="sap-icon://education" width="100%" text="Open Students" press="onNavToStudents"/>
+                                </VBox>
+                            </content>
+                        </Panel>
+                        <Panel headerText="College Data" class="sapUiSmallMargin panelCard collegePanel">
+                            <layoutData>
+                                <layout:GridData span="L4 M6 S12"/>
+                            </layoutData>
+                            <content>
+                                <VBox class="sapUiSmallMargin">
+                                    <Text wrapping="true" text="View colleges (OData)."/>
+                                    <Button class="dashboardButton" type="Emphasized" icon="sap-icon://building" width="100%" text="Open Colleges" press="onNavToColleges"/>
+                                </VBox>
+                            </content>
+                        </Panel>
+                        <Panel headerText="Deep Data" class="sapUiSmallMargin panelCard deepDataPanel">
+                            <layoutData>
+                                <layout:GridData span="L4 M6 S12"/>
+                            </layoutData>
+                            <content>
+                                <VBox class="sapUiSmallMargin">
+                                    <Text wrapping="true" text="View colleges with expanded principal and students data."/>
+                                    <Button class="dashboardButton" type="Emphasized" icon="sap-icon://database" width="100%" text="Open Deep Data" press="onNavToDeepData"/>
+                                </VBox>
+                            </content>
+                        </Panel>
+                    </layout:Grid>
+                </content>
+            </Page>
+        </pages>
+    </App>
+    
+</mvc:View>

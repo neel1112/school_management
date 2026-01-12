@@ -1,0 +1,91 @@
+:root{
+  --card-padding: 1rem;
+}
+
+.dashboardGrid{
+  margin: 1rem 0.75rem;
+}
+
+.panelCard{
+  min-height: 9rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--card-padding);
+}
+
+/* Improve Panel header spacing */
+.sapMPanelHdr{
+  padding: 0.5rem 1rem;
+}
+
+/* Make buttons full-width on small screens */
+@media (max-width: 599px){
+  .sapMPanel .sapMBtn{
+    width: 100%;
+  }
+}
+
+/* Subtle shadow and border radius for cards */
+.panelCard .sapMPanel{
+  box-shadow: none;
+}
+
+/* Extra visual lift for panels */
+.panelCard{
+  border-radius: 6px;
+}
+
+/* Dashboard page background and spacing */
+.dashboardPage{
+  background-image: url('https://images.pexels.com/photos/5088017/pexels-photo-5088017.jpeg?cs=srgb&dl=pexels-olia-danilevich-5088017.jpg&fm=jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  padding: 1rem;
+}
+
+/* Rounded navbar for the dashboard page */
+.dashboardPage .sapMPageHeader {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Colored panels for quick visual scanning */
+.panelCard.teacherPanel{
+  border-left: 6px solid #43A047;
+  background: linear-gradient(90deg, #ffffff 0%, #b8ffd7 100%);
+}
+
+/* Text and button tweaks */
+.panelCard .sapMText{
+  color: #2d3a45;
+}
+.dashboardButton{
+  width: 100%;
+}
+
+/* Panel header contrast */
+.panelCard .sapMPanelHdr{
+  background: transparent;
+}
+
+/* Blue-shaded table header for StudentList */
+.headerBlue{
+  color: #ffffff;
+  background-color: #a0ceff;
+  font-weight: 400;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+}
+
+/* Green-shaded table header for TeacherList */
+.headerGreen{
+  background-color: #bdffc9;
+  font-weight: 400;
+  padding: 0.25rem 0.5rem;
+  border-radius: 8px;
+}
+
+

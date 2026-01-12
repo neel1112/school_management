@@ -1,0 +1,46 @@
+<mvc:View
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  controllerName="student.data.controller.Principal">
+
+  <Page id="principalPage" showHeader="true">
+    <customHeader>
+      <Bar>
+        <contentLeft>
+          <Button icon="sap-icon://nav-back" press=".onNavBack" tooltip="Go back"/>
+        </contentLeft>
+        <contentMiddle>
+          <Title text="Principal Details"/>
+        </contentMiddle>
+      </Bar>
+    </customHeader>
+
+    <content>
+    <Panel>
+      <Panel class="headerGreen" expandable="false">
+        <content>
+          <List id="principalList" items="{/value}">
+            <items>
+              <CustomListItem>
+                <Panel expandable="true" expanded="false" headerText="{name}">
+                  <content  >
+                    <VBox class="sapUiSmallMargin">
+                      <Text text="{= 'ID: ' + ${ID}}" />
+                      <Text text="{= 'Name: ' + ${name}}" />
+                      <Text text="{= 'Age: ' + ${age}}" />
+                      <Text text="{= 'College ID: ' + ${college_ID}}" />
+                    </VBox>
+                  </content>
+                </Panel>
+              </CustomListItem>
+            </items>
+          </List>
+        </content>
+      </Panel>
+    </Panel>
+    </content>
+
+
+  </Page>
+</mvc:View>

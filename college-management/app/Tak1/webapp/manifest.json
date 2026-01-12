@@ -1,0 +1,99 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "student.data",
+    "dataSources": {
+      "collegeRemote": {
+        "uri": "http://localhost:4004/odata/v4/college/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "student.data.view.App",
+      "type": "XML",
+      "id": "app",
+      "async": true
+    },
+    "dependencies": {
+      "minUI5Version": "1.108.0",
+      "libs": {
+        "sap.ui.core": {},
+        "sap.m": {},
+        "sap.f": {},
+        "sap.viz": {}
+      }
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "student.data.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "collegeRemote" 
+      }
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "viewPath": "student.data.view",
+        "controlId": "app",
+        "controlAggregation": "pages",
+        "async": true,
+        "enableBreadcrumbs": "true"
+      },
+      "routes": [
+        {
+          "pattern": "",
+          "name": "inapp",
+          "target": "inapp"
+        },
+        {
+          "pattern": "principal",
+          "name": "principal",
+          "target": "principal"
+        },
+        {
+          "pattern": "student",
+          "name": "student",
+          "target": "student"
+        },
+        {
+          "pattern": "college",
+          "name": "college",
+          "target": "college"
+        },
+        {
+          "pattern": "deepdata",
+          "name": "deepdata",
+          "target": "deepdata"
+        }
+      ],
+      "targets": {
+        "inapp": {
+          "viewName": "App"
+        },
+        "principal": {
+          "viewName": "Principal"
+        },
+        "student": {
+          "viewName": "Student"
+        },
+        "college": {
+          "viewName": "College"
+        },
+        "deepdata": {
+          "viewName": "DeepData"
+        }
+      }
+    }
+  }
+}

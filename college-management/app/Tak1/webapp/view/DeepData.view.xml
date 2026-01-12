@@ -1,0 +1,76 @@
+<mvc:View
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  controllerName="student.data.controller.DeepData">
+
+  <Page id="deepDataPage" showHeader="true">
+    <customHeader>
+      <Bar>
+        <contentLeft>
+          <Button icon="sap-icon://nav-back" press=".onNavBack" tooltip="Go back"/>
+        </contentLeft>
+        <contentMiddle>
+          <Title text="Deep Data - Colleges with Principal and Students"/>
+        </contentMiddle>
+      </Bar>
+    </customHeader>
+
+    <content>
+      <Table id="deepDataTable" items="{/value}" growing="true" growingThreshold="20">
+        <headerToolbar>
+          <Toolbar>
+            <Title text="Colleges with Principal and Students Data"/>
+          </Toolbar>
+        </headerToolbar>
+        
+        <columns>
+          <Column>
+            <Text text="College ID"/>
+          </Column>
+          <Column>
+            <Text text="College Name"/>
+          </Column>
+          <Column>
+            <Text text="Location"/>
+          </Column>
+          <Column>
+            <Text text="Principal Name"/>
+          </Column>
+          <Column>
+            <Text text="Principal Age"/>
+          </Column>
+          <Column>
+            <Text text="Students Count"/>
+          </Column>
+          <Column>
+            <Text text="Student Details"/>
+          </Column>
+        </columns>
+        
+        <items>
+          <ColumnListItem>
+            <cells>
+              <Text text="{ID}"/>
+              <Text text="{name}"/>
+              <Text text="{location}"/>
+              <Text text="{principal/name}"/>
+              <Text text="{principal/age}"/>
+              <Text text="{= ${students}.length || 0}"/>
+              <VBox>
+                <List items="{students}" showSeparators="None" class="sapUiTinyMargin">
+                  <items>
+                    <StandardListItem 
+                      title="{name}" 
+                      description="{= 'ID: ' + ${ID} + ' | Course: ' + ${course}}" />
+                  </items>
+                </List>
+              </VBox>
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </content>
+
+  </Page>
+</mvc:View>

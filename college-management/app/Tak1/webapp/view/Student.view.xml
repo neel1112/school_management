@@ -1,0 +1,95 @@
+<mvc:View
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  controllerName="student.data.controller.Student">
+
+  <Page id="studentPage" showHeader="true">
+    <customHeader>
+      <Bar>
+        <contentLeft>
+          <Button icon="sap-icon://nav-back" press=".onNavBack" tooltip="Go back"/>
+        </contentLeft>
+        <contentMiddle>
+          <Title text="Student Details"/>
+        </contentMiddle>
+      </Bar>
+    </customHeader>
+
+    <content>
+    <HBox class="sapUiMediumMargin">
+      <!-- Left Side - Form Panel -->
+      <Panel class="sapUiMediumMarginEnd" width="400px" headerText="Add New Student">
+        <content>
+          <VBox class="sapUiMediumMargin">
+            <Label text="ID:" class="sapUiSmallMarginBottom" />
+            <Input id="studentIdInput" placeholder="Enter Student ID" class="sapUiSmallMarginBottom" />
+            
+            <Label text="Name:" class="sapUiSmallMarginBottom" />
+            <Input id="studentNameInput" placeholder="Enter Student Name" class="sapUiSmallMarginBottom" />
+            
+            <Label text="Course:" class="sapUiSmallMarginBottom" />
+            <Input id="studentCourseInput" placeholder="Enter Course" class="sapUiSmallMarginBottom" />
+            
+            <Label text="College ID:" class="sapUiSmallMarginBottom" />
+            <Input id="studentCollegeIdInput" placeholder="Enter College ID" class="sapUiSmallMarginBottom" />
+            
+            <Button id="submitButton" text="Submit" type="Emphasized" press=".onSubmitForm" class="sapUiMediumMarginTop" />
+          </VBox>
+        </content>
+      </Panel>
+      
+      <!-- Right Side - Student Table -->
+      <Panel>
+        <Panel class="headerGreen" expandable="false">
+          <content>
+            <Table id="studentTable" items="{/value}">
+              <columns>
+                <Column width="80px">
+                  <Text text="ID" />
+                </Column>
+                <Column width="150px">
+                  <Text text="Name" />
+                </Column>
+                <Column width="120px">
+                  <Text text="Course" />
+                </Column>
+                <Column width="100px">
+                  <Text text="College ID" />
+                </Column>
+                <Column width="80px">
+                  <Text text="Actions" />
+                </Column>
+              </columns>
+              <items>
+                <ColumnListItem>
+                  <cells>
+                    <Text text="{ID}" />
+                    <Text text="{name}" />
+                    <Text text="{course}" />
+                    <Text text="{college_ID}" />
+                    <HBox>
+                      <Button text="Update" type="Emphasized" press=".onUpdateStudent" class="sapUiTinyMarginEnd">
+                        <customData>
+                          <core:CustomData key="studentId" value="{ID}" writeToDom="true"/>
+                        </customData>
+                      </Button>
+                      <Button text="Delete" type="Reject" press=".onDeleteStudent">
+                        <customData>
+                          <core:CustomData key="studentId" value="{ID}" writeToDom="true"/>
+                        </customData>
+                      </Button>
+                    </HBox>
+                  </cells>
+                </ColumnListItem>
+              </items>
+            </Table>
+          </content>
+        </Panel>
+      </Panel>
+    </HBox>
+    </content>
+
+
+  </Page>
+</mvc:View>
