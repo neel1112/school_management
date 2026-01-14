@@ -30,6 +30,13 @@ entity Students {
   college       : Association to Colleges;
 }
 
+entity Books {
+  key ID        : Integer;
+  title         : String;
+  author        : String;
+  publishedYear : Integer;
+}
+
 
 
 //com vs ass

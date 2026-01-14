@@ -6,26 +6,37 @@ sap.ui.define([
   "use strict";
 
   return Controller.extend("student.data.controller.Student", {
-    
+
     isUpdateMode: false,
     currentStudentId: null,
 
+
+
+    //GET
+    loadStudents: function() {
+      fetch("http://localhost:4004/odata/v4/college/Students")
+        .then(response => response.json())
+        .then(data => this.getView().getModel().setData(data))  //vuiew json model
+        .catch(error => {
+          console.error('Error loading student data:', error);
+          this.getView().getModel().setData({value: []});  //if data not -- then empty array
+        });
+    },
+
+
+
+
+
+     //function on the load 
     onInit: function() {
       var oModel = new JSONModel();
       this.getView().setModel(oModel);
       this.loadStudents();
     },
 
-    loadStudents: function() {
-      fetch("http://localhost:4004/odata/v4/college/Students")
-        .then(response => response.json())
-        .then(data => this.getView().getModel().setData(data))
-        .catch(error => {
-          console.error('Error loading student data:', error);
-          this.getView().getModel().setData({value: []});
-        });
-    },
 
+
+    //PUT
     onUpdateStudent: function(oEvent) {
       var studentId = oEvent.getSource().data("studentId");
       if (!studentId) {
@@ -38,12 +49,12 @@ sap.ui.define([
         .then(studentData => {
           var oView = this.getView();
           oView.byId("studentIdInput").setValue(studentData.ID || "");
-          oView.byId("studentNameInput").setValue(studentData.name || "");
+          oView.byId("studentNameInput").setValue(studentData.name || "");       //FETCsH DATA
           oView.byId("studentCourseInput").setValue(studentData.course || "");
           oView.byId("studentCollegeIdInput").setValue(studentData.college_ID || "");
-          
-          this.isUpdateMode = true;
-          this.currentStudentId = studentId;
+            
+          this.isUpdateMode = true;           //covert into true 
+          this.currentStudentId = studentId;      //new student id to old student 
           oView.byId("submitButton").setText("Update Student");
           MessageToast.show("Student data loaded. Please modify and submit to update.");
         })
@@ -53,6 +64,9 @@ sap.ui.define([
         });
     },
 
+
+
+    //DELETE
     onDeleteStudent: function(oEvent) {
       var oButton = oEvent.getSource();
       var studentId = oButton.data("studentId");
@@ -63,9 +77,9 @@ sap.ui.define([
       }
       
       var oView = this.getView();
-      var oModel = oView.getModel();
+      var oModel = oView.getModel();      
       
-      // Delete student directly without confirmation
+      
       fetch(`http://localhost:4004/odata/v4/college/Students(${studentId})`, {
         method: 'DELETE'
       })
@@ -84,12 +98,13 @@ sap.ui.define([
     },
 
     
+    //POST
     onSubmitForm: function() {
       var oView = this.getView();
       var oModel = oView.getModel();
       
       var sId = oView.byId("studentIdInput").getValue();
-      var sName = oView.byId("studentNameInput").getValue();
+      var sName = oView.byId("studentNameInput").getValue();           
       var sCourse = oView.byId("studentCourseInput").getValue();
       var sCollegeId = oView.byId("studentCollegeIdInput").getValue();
       
@@ -98,7 +113,7 @@ sap.ui.define([
         return;
       }
       
-      var oStudentData = { ID: sId, name: sName, course: sCourse, college_ID: sCollegeId };
+      var oStudentData = { ID: sId, name: sName, course: sCourse, college_ID: sCollegeId };  //form data 
       var sUrl = this.isUpdateMode 
         ? `http://localhost:4004/odata/v4/college/Students(${this.currentStudentId})`
         : "http://localhost:4004/odata/v4/college/Students";
@@ -114,17 +129,21 @@ sap.ui.define([
         if (!response.ok) throw new Error(`Failed to ${this.isUpdateMode ? 'update' : 'create'} student`);
         return response.json();
       })
+       //after submit 
       .then(data => {
         MessageToast.show(sSuccessMessage);
         this.clearForm();
-        this.loadStudents();
+        this.loadStudents();            
       })
       .catch(error => {
         console.error(`Error ${this.isUpdateMode ? 'updating' : 'creating'} student:`, error);
         MessageToast.show(`Error ${this.isUpdateMode ? 'updating' : 'creating'} student`);
       });
     },
-    
+
+
+
+    //CLEAR FORM
     clearForm: function() {
       var oView = this.getView();
       oView.byId("studentIdInput").setValue("");

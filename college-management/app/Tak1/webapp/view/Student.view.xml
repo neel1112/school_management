@@ -18,7 +18,9 @@
 
     <content>
     <HBox class="sapUiMediumMargin">
-      <!-- Left Side - Form Panel -->
+   
+
+   <!-- left -->
       <Panel class="sapUiMediumMarginEnd" width="400px" headerText="Add New Student">
         <content>
           <VBox class="sapUiMediumMargin">
@@ -39,7 +41,7 @@
         </content>
       </Panel>
       
-      <!-- Right Side - Student Table -->
+      <!-- Right -->
       <Panel>
         <Panel class="headerGreen" expandable="false">
           <content>
